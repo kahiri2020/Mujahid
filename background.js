@@ -11,6 +11,11 @@ let queueState = {
 };
 
 /**
+ * Open side panel when extension icon is clicked
+ */
+chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+
+/**
  * Service worker install event
  */
 chrome.runtime.onInstalled.addListener((details) => {
