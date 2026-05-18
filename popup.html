@@ -5,642 +5,375 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FlowMaster AI Automation</title>
   <link rel="stylesheet" href="popup.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="app-container">
-
-    <!-- ===== SIDEBAR ===== -->
-    <nav class="sidebar">
-      <div class="sidebar-logo">FM</div>
-
-      <div class="sidebar-item active" data-page="dashboard">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        <span class="sidebar-tooltip">Dashboard</span>
+    <header class="app-header">
+      <div class="header-left">
+        <div class="header-icon">FM</div>
+        <div class="header-info">
+          <div class="header-title">FlowMaster AI Automation</div>
+          <div class="header-subtitle">Google Flow Batch Automation</div>
+        </div>
       </div>
-
-      <div class="sidebar-item" data-page="queue">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span class="sidebar-tooltip">Queue</span>
+      <div class="header-status" id="connection-badge">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-text" id="connection-text">Ready</span>
       </div>
+    </header>
 
-      <div class="sidebar-item" data-page="text-to-video">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-        <span class="sidebar-tooltip">Text to Video</span>
-      </div>
-
-      <div class="sidebar-item" data-page="image-to-video">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8" cy="8" r="2"/><path d="M2 15l5-5 5 5"/><path d="M14 14l3-3 5 5"/></svg>
-        <span class="sidebar-tooltip">Image to Video</span>
-      </div>
-
-      <div class="sidebar-item" data-page="components-to-video">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        <span class="sidebar-tooltip">Components to Video</span>
-      </div>
-
-      <div class="sidebar-item" data-page="text-to-image">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-        <span class="sidebar-tooltip">Text to Image</span>
-      </div>
-
-      <div class="sidebar-item" data-page="image-to-image">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-        <span class="sidebar-tooltip">Image to Image</span>
-      </div>
-
-      <div class="sidebar-item" data-page="downloads">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span class="sidebar-tooltip">Downloads</span>
-      </div>
-
-      <div class="sidebar-item" data-page="logs">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        <span class="sidebar-tooltip">Logs</span>
-      </div>
-
-      <div class="sidebar-item" data-page="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span class="sidebar-tooltip">Settings</span>
-      </div>
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="control">Control</button>
+      <button class="tab-btn" data-tab="queue">Queue</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+      <button class="tab-btn" data-tab="logs">Debug Logs</button>
     </nav>
 
-    <!-- ===== MAIN CONTENT ===== -->
-    <main class="main-content">
-
-      <!-- Header -->
-      <header class="main-header">
-        <h1 id="page-title">Dashboard</h1>
-        <div class="header-badge" id="connection-badge">
-          <span class="dot"></span>
-          <span id="connection-text">Ready</span>
-        </div>
-      </header>
-
-      <!-- Scrollable pages -->
-      <div class="page-content">
-
-        <!-- ===== PAGE: DASHBOARD ===== -->
-        <div class="page active" id="page-dashboard">
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-value" id="stat-generated">0</div>
-              <div class="stat-label">Generated</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-downloaded">0</div>
-              <div class="stat-label">Downloaded</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-failed">0</div>
-              <div class="stat-label">Failed</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="stat-queued">0</div>
-              <div class="stat-label">In Queue</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              Queue Progress
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-              <span style="font-size:12px;color:rgba(255,255,255,0.5);" id="dash-queue-status">Idle</span>
-              <span style="font-size:12px;font-weight:700;color:#a5b4fc;" id="dash-queue-percent">0%</span>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-fill" id="dash-progress-fill" style="width:0%"></div>
-            </div>
-            <div style="display:flex;gap:6px;margin-top:10px;">
-              <button class="btn btn-primary btn-sm" id="dash-start-btn" style="flex:1;">Start Queue</button>
-              <button class="btn btn-warning btn-sm" id="dash-pause-btn" style="flex:1;" disabled>Pause</button>
-              <button class="btn btn-danger btn-sm" id="dash-stop-btn" style="flex:1;" disabled>Stop</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Recent Activity
-            </div>
-            <div id="dash-recent-logs" style="max-height:160px;overflow-y:auto;">
-              <div class="empty-state" style="padding:16px;">
-                <div style="font-size:11px;color:rgba(255,255,255,0.3);">No recent activity</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              Quick Start
-            </div>
-            <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:10px;">Open Google Flow in a tab, then use the sidebar to start automating.</p>
-            <button class="btn btn-ghost btn-sm btn-block" id="dash-open-flow">Open Google Flow</button>
+    <div class="content-area">
+      <!-- CONTROL TAB -->
+      <div class="tab-content active" id="tab-control">
+        <div class="section-block">
+          <div class="mode-grid">
+            <button class="mode-btn active" data-mode="text-to-video">Text to Video</button>
+            <button class="mode-btn" data-mode="frame-to-video">Frame to Video</button>
+            <button class="mode-btn" data-mode="ingredients-to-video">Ingredients to Video</button>
+            <button class="mode-btn" data-mode="text-to-image">Text to Image</button>
+            <button class="mode-btn" data-mode="image-to-image">Image to Image</button>
           </div>
         </div>
-
-        <!-- ===== PAGE: QUEUE ===== -->
-        <div class="page" id="page-queue">
-          <div class="card" style="padding:12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="badge badge-pending" id="q-pending-count">0 Pending</span>
-                <span class="badge badge-running" id="q-running-count">0 Running</span>
-                <span class="badge badge-completed" id="q-completed-count">0 Done</span>
-                <span class="badge badge-failed" id="q-failed-count">0 Failed</span>
-              </div>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-fill" id="queue-progress-fill" style="width:0%"></div>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
-              <span style="font-size:11px;color:rgba(255,255,255,0.4);" id="q-est-time">ETA: --</span>
-              <div style="display:flex;gap:4px;">
-                <button class="btn btn-primary btn-sm" id="q-start-btn">Start</button>
-                <button class="btn btn-warning btn-sm" id="q-pause-btn" disabled>Pause</button>
-                <button class="btn btn-ghost btn-sm" id="q-resume-btn" disabled>Resume</button>
-                <button class="btn btn-danger btn-sm" id="q-stop-btn" disabled>Stop</button>
-                <button class="btn btn-ghost btn-sm" id="q-clear-btn">Clear Done</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="queue-list">
-            <div class="empty-state">
-              <div class="empty-state-icon">📋</div>
-              <div class="empty-state-text">Queue is empty</div>
-              <div class="empty-state-hint">Add tasks from the generation pages</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== PAGE: TEXT TO VIDEO ===== -->
-        <div class="page" id="page-text-to-video">
-          <div class="card">
-            <div class="card-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-              Text to Video Generation
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Prompts (separate with blank lines)</label>
-              <textarea class="form-textarea" id="t2v-prompts" rows="6" placeholder="Enter your first prompt here...&#10;&#10;Enter your second prompt here...&#10;&#10;Enter your third prompt here..."></textarea>
-            </div>
-
-            <div class="form-group" style="margin-bottom:8px;">
-              <label class="form-label">Or upload .txt file</label>
-              <div class="upload-zone" id="t2v-file-zone">
-                <div class="upload-zone-icon">📄</div>
-                <div class="upload-zone-text">Click or drag .txt file here</div>
-                <div class="upload-zone-hint">Prompts separated by blank lines</div>
-              </div>
-              <input type="file" accept=".txt" class="file-input-hidden" id="t2v-file-input">
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-              <div class="form-group" style="margin:0;">
-                <label class="form-label">Duration</label>
-                <select class="form-select" id="t2v-duration">
-                  <option value="8s">8 seconds</option>
-                  <option value="concat">Concat</option>
-                </select>
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label class="form-label">Model</label>
-                <select class="form-select" id="t2v-model">
-                  <option value="veo-3.1-fast">Veo 3.1 Fast</option>
-                  <option value="veo-3.1-quality">Veo 3.1 Quality</option>
-                  <option value="veo-2">Veo 2</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-primary btn-block" id="t2v-add-queue">Add to Queue</button>
-              <button class="btn btn-success" id="t2v-start-now">Start Now</button>
-            </div>
-
-            <div id="t2v-prompt-count" style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:8px;text-align:center;"></div>
-          </div>
-        </div>
-
-        <!-- ===== PAGE: IMAGE TO VIDEO ===== -->
-        <div class="page" id="page-image-to-video">
-          <div class="card">
-            <div class="card-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8" cy="8" r="2"/><path d="M2 15l5-5 5 5"/></svg>
-              Image to Video Generation
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Upload Images</label>
-              <div class="upload-zone" id="i2v-upload-zone">
-                <div class="upload-zone-icon">🖼️</div>
-                <div class="upload-zone-text">Click or drag images here</div>
-                <div class="upload-zone-hint">PNG, JPG, WEBP supported</div>
-              </div>
-              <input type="file" accept="image/*" multiple class="file-input-hidden" id="i2v-file-input">
-            </div>
-
-            <div class="image-preview-grid" id="i2v-preview-grid"></div>
-
-            <div class="form-group">
-              <label class="form-label">Prompts (one per image, separated by blank lines)</label>
-              <textarea class="form-textarea" id="i2v-prompts" rows="4" placeholder="Prompt for image 1...&#10;&#10;Prompt for image 2..."></textarea>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-              <div class="form-group" style="margin:0;">
-                <label class="form-label">Frame Type</label>
-                <select class="form-select" id="i2v-frame-type">
-                  <option value="start">Start Frame</option>
-                  <option value="end">End Frame</option>
-                  <option value="both">Start + End</option>
-                </select>
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label class="form-label">Model</label>
-                <select class="form-select" id="i2v-model">
-                  <option value="veo-3.1-fast">Veo 3.1 Fast</option>
-                  <option value="veo-3.1-quality">Veo 3.1 Quality</option>
-                  <option value="veo-2">Veo 2</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-primary btn-block" id="i2v-add-queue">Add to Queue</button>
-              <button class="btn btn-success" id="i2v-start-now">Start Now</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== PAGE: COMPONENTS TO VIDEO ===== -->
-        <div class="page" id="page-components-to-video">
-          <div class="card">
-            <div class="card-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              Components to Video
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Character / Component Images</label>
-              <div class="upload-zone" id="c2v-upload-zone">
-                <div class="upload-zone-icon">👤</div>
-                <div class="upload-zone-text">Upload character images</div>
-                <div class="upload-zone-hint">Multiple images for character consistency</div>
-              </div>
-              <input type="file" accept="image/*" multiple class="file-input-hidden" id="c2v-file-input">
-            </div>
-
-            <div class="image-preview-grid" id="c2v-preview-grid"></div>
-
-            <div class="form-group">
-              <label class="form-label">Scene Prompts (blank line separated)</label>
-              <textarea class="form-textarea" id="c2v-prompts" rows="4" placeholder="Scene 1: The character walks through a forest...&#10;&#10;Scene 2: The character discovers a hidden cave..."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Model</label>
-              <select class="form-select" id="c2v-model">
-                <option value="veo-3.1-fast">Veo 3.1 Fast</option>
-                <option value="veo-3.1-quality">Veo 3.1 Quality</option>
-                <option value="veo-2">Veo 2</option>
+        <div class="section-block">
+          <div class="row-2col">
+            <div class="field-group">
+              <label class="field-label">Concurrent Prompts</label>
+              <select class="field-select" id="ctrl-concurrent">
+                <option value="1">1 prompt</option>
+                <option value="2">2 prompts</option>
+                <option value="3">3 prompts</option>
+                <option value="4">4 prompts</option>
+                <option value="5">5 prompts</option>
               </select>
+              <span class="field-hint">Number of prompts to process simultaneously.</span>
             </div>
-
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-primary btn-block" id="c2v-add-queue">Add to Queue</button>
-              <button class="btn btn-success" id="c2v-start-now">Start Now</button>
+            <div class="field-group">
+              <label class="field-label">Random Delay</label>
+              <div class="delay-row">
+                <input type="number" class="field-input small" id="ctrl-delay-min" value="10" min="1" max="120">
+                <span class="delay-sep">-</span>
+                <input type="number" class="field-input small" id="ctrl-delay-max" value="20" min="1" max="120">
+              </div>
+              <span class="field-hint">Random wait time before handling the next prompt.</span>
             </div>
           </div>
         </div>
-
-        <!-- ===== PAGE: TEXT TO IMAGE ===== -->
-        <div class="page" id="page-text-to-image">
-          <div class="card">
-            <div class="card-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              Text to Image Generation
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Prompts (separate with blank lines)</label>
-              <textarea class="form-textarea" id="t2i-prompts" rows="6" placeholder="A cinematic landscape of mountains at sunset...&#10;&#10;A futuristic cityscape with neon lights..."></textarea>
-            </div>
-
-            <div class="form-group" style="margin-bottom:8px;">
-              <label class="form-label">Or upload .txt file</label>
-              <div class="upload-zone" id="t2i-file-zone">
-                <div class="upload-zone-icon">📄</div>
-                <div class="upload-zone-text">Click or drag .txt file here</div>
-                <div class="upload-zone-hint">Prompts separated by blank lines</div>
-              </div>
-              <input type="file" accept=".txt" class="file-input-hidden" id="t2i-file-input">
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-              <div class="form-group" style="margin:0;">
-                <label class="form-label">Aspect Ratio</label>
-                <select class="form-select" id="t2i-aspect">
-                  <option value="16:9">16:9 Landscape</option>
-                  <option value="9:16">9:16 Portrait</option>
-                  <option value="1:1">1:1 Square</option>
-                </select>
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label class="form-label">Quality</label>
-                <select class="form-select" id="t2i-quality">
-                  <option value="1k">1K</option>
-                  <option value="2k" selected>2K</option>
-                  <option value="4k">4K</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-primary btn-block" id="t2i-add-queue">Add to Queue</button>
-              <button class="btn btn-success" id="t2i-start-now">Start Now</button>
-            </div>
-
-            <div id="t2i-prompt-count" style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:8px;text-align:center;"></div>
+        <div class="section-block" id="image-upload-section">
+          <div class="upload-zone" id="ctrl-upload-zone">
+            <div class="upload-icon">&#8679;</div>
+            <div class="upload-text">Click to upload or drag &amp; drop</div>
+            <div class="upload-sub">PNG, JPG, GIF up to 10MB each</div>
+          </div>
+          <input type="file" accept="image/*" multiple class="hidden-input" id="ctrl-file-input">
+          <div class="image-preview-grid" id="ctrl-preview-grid"></div>
+        </div>
+        <div class="section-block" id="max-images-section">
+          <div class="field-group">
+            <label class="field-label">Max Input Images per Prompt</label>
+            <select class="field-select" id="ctrl-max-images">
+              <option value="1">1 image</option>
+              <option value="2">2 images</option>
+              <option value="3">3 images</option>
+              <option value="4">4 images</option>
+              <option value="5">5 images</option>
+            </select>
           </div>
         </div>
-
-        <!-- ===== PAGE: IMAGE TO IMAGE ===== -->
-        <div class="page" id="page-image-to-image">
-          <div class="card">
-            <div class="card-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-              Image to Image Transformation
+        <div class="section-block">
+          <div class="prompt-tabs">
+            <button class="prompt-tab active" data-ptab="prompts">Prompts</button>
+            <button class="prompt-tab" data-ptab="upload-txt">Upload .txt file</button>
+            <button class="prompt-tab" data-ptab="upload-csv">Upload .xlsx / .csv</button>
+          </div>
+          <div class="prompt-tab-content active" id="ptab-prompts">
+            <textarea class="field-textarea" id="ctrl-prompts" rows="6" placeholder="Enter prompts here. Separate with blank lines."></textarea>
+            <span class="field-hint">Separate prompts with a blank line. Images will be processed with each prompt.</span>
+          </div>
+          <div class="prompt-tab-content" id="ptab-upload-txt">
+            <div class="upload-zone small" id="txt-upload-zone">
+              <div class="upload-text">Click to upload .txt file</div>
+              <div class="upload-sub">Prompts separated by blank lines</div>
             </div>
-
-            <div class="form-group">
-              <label class="form-label">Upload Source Images</label>
-              <div class="upload-zone" id="i2i-upload-zone">
-                <div class="upload-zone-icon">🎨</div>
-                <div class="upload-zone-text">Click or drag source images here</div>
-                <div class="upload-zone-hint">Images to transform with AI</div>
+            <input type="file" accept=".txt" class="hidden-input" id="txt-file-input">
+          </div>
+          <div class="prompt-tab-content" id="ptab-upload-csv">
+            <div class="upload-zone small" id="csv-upload-zone">
+              <div class="upload-text">Click to upload .xlsx or .csv file</div>
+              <div class="upload-sub">One prompt per row</div>
+            </div>
+            <input type="file" accept=".csv,.xlsx" class="hidden-input" id="csv-file-input">
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div>
+                <div class="toggle-label">Auto-add character images</div>
+                <div class="toggle-hint">Automatically add images that match character names in prompts</div>
               </div>
-              <input type="file" accept="image/*" multiple class="file-input-hidden" id="i2i-file-input">
             </div>
-
-            <div class="image-preview-grid" id="i2i-preview-grid"></div>
-
-            <div class="form-group">
-              <label class="form-label">Transformation Prompts (one per image)</label>
-              <textarea class="form-textarea" id="i2i-prompts" rows="4" placeholder="Transform into oil painting style...&#10;&#10;Make it look like a watercolor painting..."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Aspect Ratio</label>
-              <select class="form-select" id="i2i-aspect">
-                <option value="16:9">16:9 Landscape</option>
-                <option value="9:16">9:16 Portrait</option>
-                <option value="1:1">1:1 Square</option>
+            <label class="toggle-switch">
+              <input type="checkbox" id="ctrl-auto-char">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="row-2col">
+            <div class="field-group">
+              <label class="field-label">Outputs per Prompt</label>
+              <select class="field-select" id="ctrl-outputs">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
               </select>
+              <span class="field-hint">Number of images/videos to create per prompt.</span>
             </div>
-
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-primary btn-block" id="i2i-add-queue">Add to Queue</button>
-              <button class="btn btn-success" id="i2i-start-now">Start Now</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== PAGE: DOWNLOADS ===== -->
-        <div class="page" id="page-downloads">
-          <div class="card" style="padding:12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <div style="display:flex;gap:8px;">
-                <span class="badge badge-completed" id="dl-total-count">0 Total</span>
-                <span class="badge badge-running" id="dl-video-count">0 Videos</span>
-                <span class="badge badge-pending" id="dl-image-count">0 Images</span>
-              </div>
-              <button class="btn btn-ghost btn-sm" id="dl-clear-btn">Clear History</button>
-            </div>
-          </div>
-
-          <div id="downloads-list">
-            <div class="empty-state">
-              <div class="empty-state-icon">📥</div>
-              <div class="empty-state-text">No downloads yet</div>
-              <div class="empty-state-hint">Generated files will appear here</div>
+            <div class="field-group">
+              <label class="field-label">Save to folder</label>
+              <input type="text" class="field-input" id="ctrl-folder" value="veo-folder-1" placeholder="Folder name">
+              <span class="field-hint">Subfolder for downloaded files.</span>
             </div>
           </div>
         </div>
-
-        <!-- ===== PAGE: LOGS ===== -->
-        <div class="page" id="page-logs">
-          <div class="card" style="padding:12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-              <div class="card-title" style="margin:0;">Live Logs</div>
-              <div style="display:flex;gap:4px;">
-                <button class="btn btn-ghost btn-sm" id="logs-filter-all" style="font-size:10px;">All</button>
-                <button class="btn btn-ghost btn-sm" id="logs-filter-success" style="font-size:10px;color:#4ade80;">Success</button>
-                <button class="btn btn-ghost btn-sm" id="logs-filter-error" style="font-size:10px;color:#f87171;">Errors</button>
-                <button class="btn btn-ghost btn-sm" id="logs-filter-automation" style="font-size:10px;color:#a78bfa;">Auto</button>
-                <button class="btn btn-danger btn-sm" id="logs-clear-btn" style="font-size:10px;">Clear</button>
-              </div>
+        <div class="section-block">
+          <p class="info-text">Customize aspect ratio, image model, and quantity in the Settings tab.</p>
+          <div class="toggle-row compact">
+            <div class="toggle-info">
+              <div><div class="toggle-label">Auto change file name</div></div>
             </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="ctrl-auto-rename" checked>
+              <span class="toggle-slider"></span>
+            </label>
           </div>
+        </div>
+        <div class="section-block">
+          <div class="queue-header">
+            <div class="queue-title">PROMPT QUEUE</div>
+            <span class="queue-count" id="ctrl-queue-count">0 active</span>
+          </div>
+          <div id="ctrl-queue-preview" class="queue-preview">
+            <div class="empty-hint-text">No prompts in queue</div>
+          </div>
+        </div>
+        <div class="section-block" id="progress-section" style="display:none;">
+          <div class="field-label" style="margin-bottom:6px;">PROGRESS</div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="ctrl-progress-fill" style="width:0%"></div>
+          </div>
+          <div class="progress-status" id="ctrl-progress-status">Idle</div>
+        </div>
+      </div>
 
-          <div id="logs-list" style="max-height:540px;overflow-y:auto;">
-            <div class="empty-state">
-              <div class="empty-state-icon">📋</div>
-              <div class="empty-state-text">No logs yet</div>
-              <div class="empty-state-hint">Activity logs will appear here</div>
+      <!-- QUEUE TAB -->
+      <div class="tab-content" id="tab-queue">
+        <div class="section-block">
+          <div class="queue-stats-row">
+            <span class="q-badge pending" id="q-pending">0 Pending</span>
+            <span class="q-badge running" id="q-running">0 Running</span>
+            <span class="q-badge completed" id="q-completed">0 Done</span>
+            <span class="q-badge failed" id="q-failed">0 Failed</span>
+          </div>
+          <div class="progress-bar" style="margin-top:8px;">
+            <div class="progress-fill" id="q-progress-fill" style="width:0%"></div>
+          </div>
+          <div class="row-between" style="margin-top:6px;">
+            <span class="field-hint" id="q-eta">ETA: --</span>
+            <div class="queue-controls">
+              <button class="ctrl-btn green" id="q-start-btn">Start</button>
+              <button class="ctrl-btn yellow" id="q-pause-btn" disabled>Pause</button>
+              <button class="ctrl-btn ghost" id="q-resume-btn" disabled>Resume</button>
+              <button class="ctrl-btn red" id="q-stop-btn" disabled>Stop</button>
+              <button class="ctrl-btn ghost" id="q-clear-btn">Clear Done</button>
             </div>
           </div>
         </div>
-
-        <!-- ===== PAGE: SETTINGS ===== -->
-        <div class="page" id="page-settings">
-          <form id="settings-form">
-
-            <!-- General Settings -->
-            <div class="card">
-              <div class="card-title">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
-                General Settings
-              </div>
-
-              <div class="settings-row">
-                <label>Default Mode</label>
-                <select class="form-select" data-setting="general.defaultMode">
-                  <option value="text-to-video">Text to Video</option>
-                  <option value="image-to-video">Image to Video</option>
-                  <option value="text-to-image">Text to Image</option>
-                  <option value="image-to-image">Image to Image</option>
-                </select>
-              </div>
-
-              <div class="settings-row">
-                <label>Aspect Ratio</label>
-                <select class="form-select" data-setting="general.aspectRatio">
-                  <option value="16:9">16:9</option>
-                  <option value="9:16">9:16</option>
-                  <option value="1:1">1:1</option>
-                </select>
-              </div>
-
-              <div class="settings-row">
-                <label>Prompt Delay (ms)</label>
-                <input type="number" class="form-input" data-setting="general.promptDelay" min="500" max="30000" step="500" value="3000">
-              </div>
-
-              <div class="settings-row">
-                <label>Concurrent Prompts</label>
-                <input type="number" class="form-input" data-setting="general.concurrentPrompts" min="1" max="5" value="1">
-              </div>
-
-              <div class="settings-row">
-                <label>Outputs per Prompt</label>
-                <input type="number" class="form-input" data-setting="general.outputsPerPrompt" min="1" max="4" value="1">
-              </div>
-
-              <div class="settings-row">
-                <label>Retry Count</label>
-                <input type="number" class="form-input" data-setting="general.retryCount" min="0" max="10" value="3">
-              </div>
-
-              <div class="settings-row">
-                <label>Video Duration</label>
-                <select class="form-select" data-setting="general.videoDuration">
-                  <option value="8s">8 seconds</option>
-                  <option value="concat">Concat</option>
-                </select>
-              </div>
-
-              <div class="settings-row">
-                <label>Video Model</label>
-                <select class="form-select" data-setting="general.videoModel">
-                  <option value="veo-3.1-fast">Veo 3.1 Fast</option>
-                  <option value="veo-3.1-quality">Veo 3.1 Quality</option>
-                  <option value="veo-2">Veo 2</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Download Settings -->
-            <div class="card">
-              <div class="card-title">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download Settings
-              </div>
-
-              <div class="toggle-wrapper">
-                <span class="toggle-label">Auto Download</span>
-                <label class="toggle">
-                  <input type="checkbox" data-setting="download.autoDownload" checked>
-                  <span class="toggle-slider"></span>
-                </label>
-              </div>
-
-              <div class="settings-row">
-                <label>Video Quality</label>
-                <select class="form-select" data-setting="download.videoQuality">
-                  <option value="highest">Highest</option>
-                  <option value="medium">Medium</option>
-                  <option value="low">Low</option>
-                </select>
-              </div>
-
-              <div class="settings-row">
-                <label>Image Quality</label>
-                <select class="form-select" data-setting="download.imageQuality">
-                  <option value="1k">1K</option>
-                  <option value="2k">2K</option>
-                  <option value="4k">4K</option>
-                </select>
-              </div>
-
-              <div class="toggle-wrapper">
-                <span class="toggle-label">Organize by Folder</span>
-                <label class="toggle">
-                  <input type="checkbox" data-setting="download.folderOrganization" checked>
-                  <span class="toggle-slider"></span>
-                </label>
-              </div>
-
-              <div class="settings-row">
-                <label>Download Folder</label>
-                <input type="text" class="form-input" data-setting="download.downloadFolder" value="FlowMaster">
-              </div>
-            </div>
-
-            <!-- Advanced Settings -->
-            <div class="card">
-              <div class="card-title">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                Advanced Settings
-              </div>
-
-              <div class="toggle-wrapper">
-                <span class="toggle-label">Human-like Delays</span>
-                <label class="toggle">
-                  <input type="checkbox" data-setting="advanced.humanLikeDelays" checked>
-                  <span class="toggle-slider"></span>
-                </label>
-              </div>
-
-              <div class="toggle-wrapper">
-                <span class="toggle-label">Auto Retry on Failure</span>
-                <label class="toggle">
-                  <input type="checkbox" data-setting="advanced.autoRetry" checked>
-                  <span class="toggle-slider"></span>
-                </label>
-              </div>
-
-              <div class="settings-row">
-                <label>Mutation Sensitivity</label>
-                <select class="form-select" data-setting="advanced.mutationSensitivity">
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
-                </select>
-              </div>
-
-              <div class="settings-row">
-                <label>Zoom (%)</label>
-                <input type="number" class="form-input" data-setting="advanced.zoomAdjustment" min="50" max="200" value="100">
-              </div>
-
-              <div class="toggle-wrapper">
-                <span class="toggle-label">Auto Scrolling</span>
-                <label class="toggle">
-                  <input type="checkbox" data-setting="advanced.autoScrolling" checked>
-                  <span class="toggle-slider"></span>
-                </label>
-              </div>
-
-              <div class="settings-row">
-                <label>Retry Interval (ms)</label>
-                <input type="number" class="form-input" data-setting="advanced.retryInterval" min="5000" max="120000" step="1000" value="30000">
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div style="display:flex;gap:6px;">
-              <button type="submit" class="btn btn-primary btn-block">Save Settings</button>
-              <button type="button" class="btn btn-ghost" id="settings-reset-btn">Reset</button>
-            </div>
-
-            <div style="display:flex;gap:6px;margin-top:8px;">
-              <button type="button" class="btn btn-ghost btn-sm" id="settings-export-btn" style="flex:1;">Export Data</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="settings-import-btn" style="flex:1;">Import Data</button>
-            </div>
-            <input type="file" accept=".json" class="file-input-hidden" id="settings-import-input">
-          </form>
+        <div id="queue-list" class="queue-list">
+          <div class="empty-state">
+            <div class="empty-text">Queue is empty</div>
+            <div class="empty-hint-text">Add tasks from the Control tab</div>
+          </div>
         </div>
+      </div>
 
-      </div><!-- /page-content -->
-    </main>
-  </div><!-- /app-container -->
+      <!-- SETTINGS TAB -->
+      <div class="tab-content" id="tab-settings">
+        <form id="settings-form">
+          <div class="setting-item">
+            <label class="setting-label">Default Mode</label>
+            <select class="field-select" id="set-default-mode" data-setting="general.defaultMode">
+              <option value="text-to-video">Text to Video</option>
+              <option value="frame-to-video">Frame to Video</option>
+              <option value="ingredients-to-video">Ingredients to Video</option>
+              <option value="text-to-image">Text to Image</option>
+              <option value="image-to-image">Image to Image</option>
+            </select>
+            <span class="setting-hint">Default mode when creating new videos.</span>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Model</label>
+            <select class="field-select" id="set-model" data-setting="general.model">
+              <option value="veo-3.1-fast" selected>Veo 3.1 Fast</option>
+              <option value="veo-3.1-quality">Veo 3.1 Quality</option>
+              <option value="veo-2">Veo 2</option>
+            </select>
+            <span class="setting-hint">Select the video generation model.</span>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Image Model</label>
+            <select class="field-select" id="set-image-model" data-setting="general.imageModel">
+              <option value="nano-banana-2" selected>Nano Banana 2</option>
+              <option value="imagen-3">Imagen 3</option>
+            </select>
+            <span class="setting-hint">Select the AI model for text-to-image generation.</span>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Default Aspect Ratio</label>
+            <select class="field-select" id="set-aspect" data-setting="general.aspectRatio">
+              <option value="16:9" selected>16:9 (YouTube)</option>
+              <option value="9:16">9:16 (Shorts/Reels)</option>
+              <option value="1:1">1:1 (Square)</option>
+              <option value="3:4">3:4 (Portrait)</option>
+              <option value="4:3">4:3 (Landscape)</option>
+            </select>
+            <span class="setting-hint">Video frame ratio.</span>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Default Video Option</label>
+            <select class="field-select" id="set-duration" data-setting="general.duration">
+              <option value="6s">6 seconds</option>
+              <option value="8s" selected>8 seconds</option>
+              <option value="10s">10 seconds</option>
+              <option value="6s-concat">6s concat</option>
+              <option value="10s-concat">10s concat</option>
+            </select>
+            <span class="setting-hint">Default duration for prompts.</span>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Default Image ModeOption</label>
+            <select class="field-select" id="set-image-mode" data-setting="general.imageMode">
+              <option value="new-image" selected>New Image</option>
+              <option value="edit-image">Edit Image</option>
+            </select>
+            <span class="setting-hint">Default input mode for image prompts.</span>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Max Retries on Failure</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="retry-minus">-</button>
+              <input type="number" class="stepper-input" id="set-retries" value="5" min="1" max="20" data-setting="general.retryCount">
+              <button type="button" class="stepper-btn" id="retry-plus">+</button>
+            </div>
+            <span class="setting-hint">Retry count (1-20).</span>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Auto Download Quality (Video)</label>
+            <select class="field-select" id="set-video-quality" data-setting="download.videoQuality">
+              <option value="360p">360p</option>
+              <option value="480p">480p</option>
+              <option value="720p" selected>720p</option>
+              <option value="1080p">1080p</option>
+            </select>
+            <span class="setting-hint">Video quality for automatic downloads.</span>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Auto Download Quality (Image)</label>
+            <select class="field-select" id="set-image-quality" data-setting="download.imageQuality">
+              <option value="1k">1K</option>
+              <option value="2k" selected>2K</option>
+              <option value="4k">4K</option>
+            </select>
+            <span class="setting-hint">Image quality for automatic downloads.</span>
+          </div>
+          <div class="setting-item">
+            <div class="toggle-row compact">
+              <div class="toggle-info"><div><div class="toggle-label">Auto Download</div><div class="toggle-hint">Automatically download generated files.</div></div></div>
+              <label class="toggle-switch"><input type="checkbox" id="set-auto-download" data-setting="download.autoDownload" checked><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="setting-item">
+            <div class="toggle-row compact">
+              <div class="toggle-info"><div><div class="toggle-label">Organize by Folder</div><div class="toggle-hint">Save files in organized project folders.</div></div></div>
+              <label class="toggle-switch"><input type="checkbox" id="set-organize-folder" data-setting="download.organizeByFolder" checked><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="setting-item">
+            <div class="toggle-row compact">
+              <div class="toggle-info"><div><div class="toggle-label">Human-like Delays</div><div class="toggle-hint">Add random delays to simulate human behavior.</div></div></div>
+              <label class="toggle-switch"><input type="checkbox" id="set-human-delays" data-setting="advanced.humanLikeDelays" checked><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="setting-item">
+            <div class="toggle-row compact">
+              <div class="toggle-info"><div><div class="toggle-label">Auto Retry on Failure</div><div class="toggle-hint">Automatically retry failed tasks.</div></div></div>
+              <label class="toggle-switch"><input type="checkbox" id="set-auto-retry" data-setting="advanced.autoRetry" checked><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="setting-item">
+            <div class="toggle-row compact">
+              <div class="toggle-info"><div><div class="toggle-label">Auto Scrolling</div><div class="toggle-hint">Automatically scroll the page during automation.</div></div></div>
+              <label class="toggle-switch"><input type="checkbox" id="set-auto-scroll" data-setting="advanced.autoScrolling" checked><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Mutation Observer Sensitivity</label>
+            <select class="field-select" id="set-mutation" data-setting="advanced.mutationSensitivity">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <span class="setting-hint">Sensitivity of DOM change detection.</span>
+          </div>
+          <div class="setting-item">
+            <label class="setting-label">Retry Interval (seconds)</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="interval-minus">-</button>
+              <input type="number" class="stepper-input" id="set-retry-interval" value="30" min="10" max="120" data-setting="advanced.retryInterval">
+              <button type="button" class="stepper-btn" id="interval-plus">+</button>
+            </div>
+            <span class="setting-hint">Wait time between retries (10-120s).</span>
+          </div>
+        </form>
+      </div>
 
+      <!-- DEBUG LOGS TAB -->
+      <div class="tab-content" id="tab-logs">
+        <div class="section-block">
+          <div class="log-filters">
+            <button class="log-filter-btn active" data-filter="all">All</button>
+            <button class="log-filter-btn" data-filter="success">Success</button>
+            <button class="log-filter-btn" data-filter="error">Errors</button>
+            <button class="log-filter-btn" data-filter="auto">Auto</button>
+          </div>
+        </div>
+        <div id="logs-list" class="logs-list">
+          <div class="empty-state">
+            <div class="empty-text">No logs yet</div>
+            <div class="empty-hint-text">Activity logs will appear here</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="action-bar">
+      <div class="action-left">
+        <button class="action-btn ghost" id="btn-report-bug">Report Bug</button>
+        <button class="action-btn ghost" id="btn-clear-cache">Clear Cache</button>
+        <button class="action-btn ghost" id="btn-clear">Clear</button>
+      </div>
+      <button class="action-btn primary" id="btn-run">Run</button>
+    </footer>
+  </div>
   <script src="popup.js"></script>
 </body>
 </html>
